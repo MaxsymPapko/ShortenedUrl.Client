@@ -1,0 +1,26 @@
+<div>
+  <h2>Short URLs</h2>
+
+  <div *ngIf="token">
+    <input [(ngModel)]="newUrl" placeholder="https://..." />
+    <button (click)="add()">Add</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Original</th><th>Short</th><th>By</th><th>CreatedAt</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of urls">
+        <td><a [href]="u.originalUrl" target="_blank">{{ u.originalUrl }}</a></td>
+        <td><a [href]="'https://localhost:7243/' + u.shortCode" target="_blank">{{ u.shortCode }}</a></td>
+        <td>{{ u.createdBy?.email }}</td>
+        <td>{{ u.createdAt | date:'short' }}</td>
+        <td>
+          <button (click)="view(u.id)">View</button>
+          <button (click)="delete(u.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
